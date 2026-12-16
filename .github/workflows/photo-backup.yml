@@ -1,11 +1,13 @@
-# Weekly copy of every product photo used on the website (Armani-BAH/armani-site),
+# Copy of every product photo used on the website (Armani-BAH/armani-site),
 # so the site still has its pictures if a link on Armani's site stops working.
-# Runs every Friday morning (Bahrain time) and can be started by hand from the Actions tab.
+# No schedule: runs once when new photos are added (change run-backup.txt and push),
+# or by hand from the Actions tab. It only downloads photos not saved yet.
 name: Photo backup
 
 on:
-  schedule:
-    - cron: "17 3 * * 5"     # Friday 06:17 Bahrain time
+  push:
+    branches: [main]
+    paths: [run-backup.txt]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +29,7 @@ jobs:
           path: photos
 
       - name: Get the website's product list
-        run: curl -fsSL -o products.json https://raw.githubusercontent.com/Armani-BAH/armani-site/main/data/products.json
+        run: curl -fsSL -o products.json https://www.eawishlist.com/data/products.json
 
       - uses: actions/setup-python@v5
         with:
