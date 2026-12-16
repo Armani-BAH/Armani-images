@@ -3,13 +3,13 @@ backup_photos.py
 Keeps our own copy of every product photo, in case a photo disappears
 from Armani's (or another shop's) website.
 
-Run by GitHub every week (.github/workflows/photo-backup.yml in this repository):
+Run by GitHub when new photos are added (.github/workflows/photo-backup.yml in this repository):
     python scripts/backup_photos.py <products.json from armani-site> <this repository folder>
 
 - downloads every photo we don't have a copy of yet (max 1200 px wide, JPEG)
   into <photos folder>/img/
 - checks that the original links still work
-- writes <photos folder>/REPORT.md (also posted on GitHub as the weekly report)
+- writes <photos folder>/REPORT.md (also posted on GitHub as the report)
 
 The website switches to these copies by itself when an original link fails
 (see copyName() in js/app.js of Armani-BAH/armani-site — the file naming below must stay identical).
@@ -142,11 +142,11 @@ def main():
         "",
         f"- **Photos on the website:** {len(links)}",
         f"- **Saved copies:** {saved} ({size_mb:,.0f} MB)",
-        f"- **New copies saved this week:** {len(new_ok)}",
+        f"- **New copies saved in this run:** {len(new_ok)}",
         f"- **Original links no longer working:** {len(broken)}"
         + (" — the website is showing our saved copy for these." if broken else ""),
         f"- **Could not be saved:** {len(failed)}"
-        + (" — these photos have no copy yet; the job will try again next week." if failed else ""),
+        + (" — these photos have no copy yet; the next run will try again." if failed else ""),
     ]
     if broken:
         lines += ["", "## Links no longer working (our copy is used)", "",
