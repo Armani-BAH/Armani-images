@@ -1,7 +1,7 @@
-# Photo backup report — 16 Dec 2026
+# Photo backup report — 29 Dec 2026
 
-- **Photos on the website:** 2758
-- **Saved copies:** 2762 (257 MB)
-- **New copies saved in this run:** 621
+- **Photos on the website:** 3951
+- **Saved copies:** 3955 (365 MB)
+- **New copies saved in this run:** 1193
 - **Original links no longer working:** 0
 - **Could not be saved:** 0
